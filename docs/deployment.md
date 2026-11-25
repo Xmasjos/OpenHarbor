@@ -10,9 +10,17 @@ The server-side activation script is [server-deploy-openharbor.sh](../deploy/ser
 2. Create persistent storage and deployment directories. The service account needs write access to data and managed plugin files; the SSH deployment account needs write access to deployments and `/webserver/app` for the existing helper.
 
    ```bash
-   sudo mkdir -p /webserver/app /webserver/data /webserver/managed-plugins /webserver/deployments
-   sudo chown dotnet:dotnet /webserver/data /webserver/managed-plugins
+   sudo mkdir -p /webserver/app /webserver/data/tmp /webserver/managed-plugins /webserver/deployments
+   sudo chown dotnet:dotnet /webserver/data /webserver/data/tmp /webserver/managed-plugins
    ```
+
+### Temporary directories
+
+The service sets both `ASPNETCORE_TEMP` and `TMPDIR` to `/webserver/data/tmp`. `ASPNETCORE_TEMP` selects the destination for ASP.NET Core request buffering. `TMPDIR` changes the operating-system temp directory returned by `Path.GetTempPath()`; ASP.NET Core's Linux buffering code also uses this directory while creating temporary files. Setting only `ASPNETCORE_TEMP` may therefore fail when `/tmp` is not writable.
+
+If the service cannot write to `/tmp`, point `TMPDIR` at an existing writable directory, such as `/webserver/data/tmp`, and keep `ASPNETCORE_TEMP` set there as well. Ensure the `dotnet` service account owns the directory or otherwise has write access, then restart `webserver.service` so the process receives the updated environment.
+
+Use `/health/detailed` to check both locations. `systemTempPath`, `systemTempExists`, and `systemTempWritable` show the OS temp directory used by `Path.GetTempPath()`; `aspNetCoreTempPath`, `aspNetCoreTempExists`, and `aspNetCoreTempWritable` show the ASP.NET Core buffering directory. The write checks create and remove a probe file. Both directories must exist and be writable for the health check to report `Healthy`.
 
 3. Install and enable the unit:
 
