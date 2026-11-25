@@ -16,6 +16,9 @@ public class LoginModel(IConfiguration configuration) : PageModel
     [BindProperty]
     public string Password { get; set; } = string.Empty;
 
+    [BindProperty(SupportsGet = true)]
+    public string? ReturnUrl { get; set; }
+
     public void OnGet()
     {
     }
@@ -57,6 +60,6 @@ public class LoginModel(IConfiguration configuration) : PageModel
             ExpiresUtc = DateTimeOffset.UtcNow.AddHours(12)
         });
 
-        return RedirectToPage("/Index");
+        return Url.IsLocalUrl(ReturnUrl) ? LocalRedirect(ReturnUrl!) : Redirect("/");
     }
 }

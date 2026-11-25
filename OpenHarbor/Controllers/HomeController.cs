@@ -6,7 +6,6 @@ using OpenHarbor.Services;
 
 namespace OpenHarbor.Controllers;
 
-[ApiController]
 [Authorize(Policy = "Admin")]
 [Route("")]
 public class HomeController(
