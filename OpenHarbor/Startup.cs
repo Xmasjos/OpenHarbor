@@ -60,6 +60,8 @@ public class Startup(IConfiguration configuration, PluginServerOptions pluginOpt
             options.Conventions.AllowAnonymousToFolder("/Account");
         });
         services.AddControllers();
+        services.AddHealthChecks()
+            .AddCheck<TempDirectoryHealthCheck>("temp-directory");
 
         var dbOptionsBuilder = new DbContextOptionsBuilder<PluginCatalogDbContext>();
         configureCatalogDatabase(dbOptionsBuilder);
@@ -89,8 +91,38 @@ public class Startup(IConfiguration configuration, PluginServerOptions pluginOpt
         _pluginManager.ConfigurePublicAssets(app, _pluginOptions);
 
         app.UseRouting();
+        app.MapHealthChecks("/health");
+        app.MapHealthChecks("/health/detailed", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
+        {
+            ResponseWriter = async (context, report) =>
+            {
+                context.Response.ContentType = "application/json";
+                await context.Response.WriteAsJsonAsync(new
+                {
+                    status = report.Status.ToString(),
+                    checks = report.Entries.Select(entry => new
+                    {
+                        name = entry.Key,
+                        status = entry.Value.Status.ToString(),
+                        description = entry.Value.Description,
+                        data = entry.Value.Data
+                    })
+                });
+            }
+        });
         app.UseAuthentication();
         app.UseAuthorization();
+        app.Use(async (context, next) =>
+        {
+            await next();
+            if (context.Response.StatusCode is StatusCodes.Status400BadRequest or StatusCodes.Status401Unauthorized)
+            {
+                app.Logger.LogWarning("HTTP {StatusCode} for {Method} {Path}.",
+                    context.Response.StatusCode,
+                    context.Request.Method,
+                    context.Request.Path);
+            }
+        });
 
         app.MapRazorPages();
         app.MapControllers();
