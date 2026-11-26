@@ -41,4 +41,4 @@ public class PluginRuntimeState
     public void MarkRestartPending() => RestartPending = true;
 }
 
-public record PluginRuntimeStatus(string Key, string Name, string Status, string? Diagnostic, string? Version = null);
+public record PluginRuntimeStatus(string Key, string Name, string Status, string? Diagnostic, string? Version = null, string? Description = null);

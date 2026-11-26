@@ -7,7 +7,7 @@ stylesheet.href = new URL('./window.css', import.meta.url).href;
 document.head.append(stylesheet);
 
 const h = React.createElement;
-const api = new URL(/* @vite-ignore */ './api/file-manager', import.meta.url).toString();
+const api = new URL(/* @vite-ignore */ './api/cargo-hold', import.meta.url).toString();
 
 async function getJson(url) {
   const response = await fetch(url);
@@ -18,7 +18,7 @@ async function getJson(url) {
   return response.json();
 }
 
-export default function FileManagerWindow() {
+export default function CargoHoldWindow() {
   const [locations, setLocations] = useState([]);
   const [locationId, setLocationId] = useState('');
   const [listing, setListing] = useState(null);
@@ -79,7 +79,7 @@ export default function FileManagerWindow() {
         : h('p', { className: 'fm-empty' }, 'No locations configured.')),
     h('section', { className: 'fm-content' },
       h('header', { className: 'fm-header' },
-        h('div', null, h('p', { className: 'fm-eyebrow' }, 'FILE BROWSER'), h('h1', null, 'File Manager'))),
+        h('div', null, h('p', { className: 'fm-eyebrow' }, 'FILE BROWSER'), h('h1', null, 'Cargo Hold'))),
       listing && h('nav', { className: 'fm-nav', 'aria-label': 'Folder navigation' },
         h(Button, { disabled: busy || !listing.path, onClick: () => void openFolder(locationId, parent) }, 'Parent'),
         h(Button, { disabled: busy || !listing.path, onClick: () => void openFolder(locationId) }, 'Starting folder'),

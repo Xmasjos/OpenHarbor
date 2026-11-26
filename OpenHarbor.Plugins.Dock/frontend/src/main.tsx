@@ -20,6 +20,7 @@ type LaunchMode = 'DashboardWindow' | 'NewBrowserTab' | 0 | 1;
 type Application = {
   id: string;
   name: string;
+  description: string;
   iconSvg: string;
   launchMode: LaunchMode;
   routeSubpath: string;
@@ -260,7 +261,10 @@ function Dock() {
                   onClick={() => void launch(application)}
                 >
                   <AppIcon application={application} />
-                  <span>{application.name}</span>
+                  <span className="app-option-copy">
+                    <span>{application.name}</span>
+                    <small>{application.description}</small>
+                  </span>
                   <small>{application.launchMode === 'NewBrowserTab' || application.launchMode === 1 ? 'New tab' : 'Open'}</small>
                 </button>
               ))}

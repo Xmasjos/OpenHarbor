@@ -153,6 +153,8 @@ public class BrokenPlugin(string name, string diagnostic) : IPluginEntry
 {
     public string Name => name;
 
+    public string Description => string.Empty;
+
     public string Version => "unknown";
 
     public PluginApplicationDescriptor? Application => null;

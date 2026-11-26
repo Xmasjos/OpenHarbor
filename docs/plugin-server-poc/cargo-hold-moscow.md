@@ -1,4 +1,4 @@
-# File Manager Plugin: MoSCoW Todo List
+# Cargo Hold Plugin: MoSCoW Todo List
 
 ## Destination
 
@@ -9,12 +9,13 @@ Define a small, staged feature list for a single-administrator file manager that
 - The file manager is a Dock dashboard-window app and follows the existing plugin contract.
 - It browses only configured folders owned by the regular user running the web server. Initial locations are folders used by Syncthing and possibly the web server itself; the exact folders are to be configured explicitly.
 - The server process must not run as root to make these folders available. The app does not grant access beyond the process user's existing filesystem permissions and configured locations.
+- Stage 1 targets Linux filesystem behavior (M). Windows-specific filesystem behavior is deferred (C). macOS-specific filesystem behavior is excluded from these stages (W) when it differs from Linux; shared behavior may work without macOS-specific support.
 - Full-system browsing is a Could-have and is excluded from Stages 1 and 2.
 - Use the existing single-administrator sign-in. This app does not add accounts or permissions.
 
 ## Stage 1 — Must-have (M)
 
-- [ ] Declare a launchable File Manager application in the plugin contract and open it in a Dock dashboard window.
+- [ ] Declare a launchable Cargo Hold application in the plugin contract and open it in a Dock dashboard window.
 - [ ] Configure one or more allowed starting folders on the server. Do not accept arbitrary filesystem paths from the browser.
 - [ ] Browse folders and files under those allowed locations, including opening a folder, going to its parent, and returning to the configured starting location.
 - [ ] Display each entry's name and whether it is a file or folder. Show file size and last-modified time when the filesystem provides them; show a clear unavailable value otherwise.
@@ -45,6 +46,7 @@ Define a small, staged feature list for a single-administrator file manager that
 - [ ] Preview common image, text, audio, or video formats without downloading them.
 - [ ] Add favorites, recent locations, or other navigation shortcuts.
 - [ ] Add a recycle bin or recover recently deleted files.
+- [ ] Add Windows-specific filesystem support where behavior differs from Linux, including drive-root and path handling.
 
 ## Separate deferred list — Won't-have (W) for these first two stages
 
@@ -54,6 +56,7 @@ Define a small, staged feature list for a single-administrator file manager that
 - [ ] Browse remote cloud-storage providers or network shares.
 - [ ] Edit office documents in the file manager.
 - [ ] Open files in the browser or download them to the administrator's device.
+- [ ] Add macOS-specific filesystem support where behavior differs from Linux.
 
 ## Decisions to settle before implementation
 

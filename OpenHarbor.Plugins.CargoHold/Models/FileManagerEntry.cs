@@ -1,4 +1,4 @@
-namespace OpenHarbor.Plugins.FileManager.Models;
+namespace OpenHarbor.Plugins.CargoHold.Models;
 
 public sealed record FileManagerEntry(string Name, bool IsDirectory, long? Size, DateTimeOffset? LastModified);
 

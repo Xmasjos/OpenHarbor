@@ -28,6 +28,7 @@
     <thead>
         <tr>
             <th>Name</th>
+            <th>Description</th>
             <th>Route</th>
             <th>Version</th>
             <th>Runtime</th>
@@ -45,6 +46,7 @@
             var status = Model.GetRuntimeStatus(record.Id);
             <tr>
                 <td>@record.Name</td>
+                <td>@(status?.Description ?? "—")</td>
                 <td>/plugins/@record.RouteSubpath</td>
                 <td>@(status?.Version ?? "unknown")</td>
                 <td>

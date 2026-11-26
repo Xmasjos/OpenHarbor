@@ -17,6 +17,7 @@ public class DashboardController(ILoadedPluginCatalogReader loadedPluginCatalog)
             {
                 id = plugin.Record.Id,
                 name = plugin.Entry.Application!.Name,
+                description = plugin.Entry.Description,
                 iconSvg = plugin.Entry.Application.IconSvg,
                 launchMode = plugin.Entry.Application.LaunchMode,
                 routeSubpath = plugin.Record.RouteSubpath.Trim('/')

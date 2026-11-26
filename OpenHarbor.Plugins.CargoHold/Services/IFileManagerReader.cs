@@ -1,6 +1,6 @@
-using OpenHarbor.Plugins.FileManager.Models;
+using OpenHarbor.Plugins.CargoHold.Models;
 
-namespace OpenHarbor.Plugins.FileManager.Services;
+namespace OpenHarbor.Plugins.CargoHold.Services;
 
 public interface IFileManagerReader
 {

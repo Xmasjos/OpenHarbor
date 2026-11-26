@@ -18,6 +18,8 @@ public class TodoPluginEntry : IPluginEntry, IPluginDataCleanup
 
     public string Name => "Todo";
 
+    public string Description => "Todo list";
+
     public string Version => "1.0.0";
 
     public PluginApplicationDescriptor? Application => new(

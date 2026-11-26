@@ -4,19 +4,21 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OpenHarbor.PluginContracts;
-using OpenHarbor.Plugins.FileManager.Options;
-using OpenHarbor.Plugins.FileManager.Services;
+using OpenHarbor.Plugins.CargoHold.Options;
+using OpenHarbor.Plugins.CargoHold.Services;
 
-namespace OpenHarbor.Plugins.FileManager;
+namespace OpenHarbor.Plugins.CargoHold;
 
-public class FileManagerPluginEntry : IPluginEntry
+public class CargoHoldPluginEntry : IPluginEntry
 {
-    public string Name => "File Manager";
+    public string Name => "Cargo Hold";
+
+    public string Description => "File manager";
 
     public string Version => "1.0.0";
 
     public PluginApplicationDescriptor? Application => new(
-        "File Manager",
+        "Cargo Hold",
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M3 6h7l2 2h9v11H3z\" fill=\"none\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"2\"/></svg>",
         PluginApplicationLaunchMode.DashboardWindow);
 
@@ -31,7 +33,7 @@ public class FileManagerPluginEntry : IPluginEntry
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)
     {
-        var api = endpoints.MapGroup("/api/file-manager").RequireAuthorization("Admin");
+        var api = endpoints.MapGroup("/api/cargo-hold").RequireAuthorization("Admin");
         api.MapGet("/locations", (IFileManagerReader reader) => Results.Ok(reader.GetLocations()));
         api.MapGet("/locations/{locationId}", (string locationId, string? path, IFileManagerReader reader) =>
         {

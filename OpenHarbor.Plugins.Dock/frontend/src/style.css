@@ -92,9 +92,11 @@ button, input { font: inherit; }
 .selector .ant-input-affix-wrapper-focused { border-color: #60aa83; box-shadow: 0 0 0 2px rgba(76,157,112,.13); }
 .selector .ant-input-prefix { margin-right: 9px; color: #829087; }
 .app-list { min-height: 40px; margin: 10px -5px -5px; overflow: auto; }
-.app-option { display: flex; width: 100%; height: 46px; align-items: center; gap: 11px; padding: 0 10px; border: 0; border-radius: 5px; color: #2d3a32; background: transparent; text-align: left; cursor: pointer; }
+.app-option { display: flex; width: 100%; min-height: 54px; align-items: center; gap: 11px; padding: 6px 10px; border: 0; border-radius: 5px; color: #2d3a32; background: transparent; text-align: left; cursor: pointer; }
 .app-option:hover, .app-option.is-selected { background: #edf4ee; }
-.app-option > span:nth-child(2) { flex: 1; overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.app-option-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; overflow: hidden; }
+.app-option-copy > span { overflow: hidden; font-size: 13px; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+.app-option-copy > small { overflow: hidden; color: #87948a; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
 .app-option small { color: #87948a; font-size: 11px; }
 .no-results { padding: 18px 10px; color: #7f8a82; font-size: 13px; text-align: center; }
 

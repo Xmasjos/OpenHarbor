@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 1 || ! "$1" =~ ^(Dock|Todo|FileManager)$ ]]; then
-  printf 'Usage: %s {Dock|Todo|FileManager}\n' "$0" >&2
+if [[ $# -ne 1 || ! "$1" =~ ^(Dock|Todo|CargoHold)$ ]]; then
+  printf 'Usage: %s {Dock|Todo|CargoHold}\n' "$0" >&2
   exit 2
 fi
 

@@ -6,6 +6,7 @@ namespace OpenHarbor.Services;
 public class PluginRuntimeStateInitializer(
     IServiceScopeFactory scopeFactory,
     PluginRuntimeState runtimeState,
+    ILoadedPluginCatalogReader loadedPlugins,
     IOptions<PluginServerOptions> options,
     ILogger<PluginRuntimeStateInitializer> logger) : BackgroundService
 {
@@ -28,7 +29,12 @@ public class PluginRuntimeStateInitializer(
                         .ThenBy(plugin => plugin.Id)
                         .FirstOrDefault();
                 var statuses = enabledPlugins
-                    .Select(plugin => new PluginRuntimeStatus(plugin.Id.ToString(), plugin.Name, "Loaded", null, "unknown"))
+                    .Select(plugin =>
+                    {
+                        var loaded = loadedPlugins.LoadedPlugins.FirstOrDefault(item => item.Record.Id == plugin.Id);
+                        return new PluginRuntimeStatus(plugin.Id.ToString(), plugin.Name, "Loaded", null,
+                            loaded?.Entry.Version ?? "unknown", loaded?.Entry.Description);
+                    })
                     .ToList();
 
                 runtimeState.ReplaceStatuses(statuses);

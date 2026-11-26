@@ -1,7 +1,7 @@
-using OpenHarbor.Plugins.FileManager.Models;
-using OpenHarbor.Plugins.FileManager.Options;
+using OpenHarbor.Plugins.CargoHold.Models;
+using OpenHarbor.Plugins.CargoHold.Options;
 
-namespace OpenHarbor.Plugins.FileManager.Services;
+namespace OpenHarbor.Plugins.CargoHold.Services;
 
 public sealed class FileManagerReader(FileManagerOptions options) : IFileManagerReader
 {

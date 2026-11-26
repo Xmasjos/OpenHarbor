@@ -8,6 +8,8 @@ public interface IPluginEntry
 {
     string Name { get; }
 
+    string Description { get; }
+
     string Version { get; }
 
     PluginApplicationDescriptor? Application { get; }
