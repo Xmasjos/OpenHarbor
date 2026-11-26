@@ -1,0 +1,20 @@
+<Project>
+  <Target Name="PackagePlugin" AfterTargets="Build">
+    <PropertyGroup>
+      <PluginPackageStage>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)plugin-package</PluginPackageStage>
+      <PluginPackageName>$([System.String]::Copy('$(MSBuildProjectName)').Replace('OpenHarbor.Plugins.', 'OpenHarbor.'))</PluginPackageName>
+      <PluginPackagePath>$(MSBuildProjectDirectory)/artifacts/$(PluginPackageName).zip</PluginPackagePath>
+    </PropertyGroup>
+    <ItemGroup>
+      <_PluginPublicAsset Include="$(TargetDir)public/**/*" />
+    </ItemGroup>
+    <RemoveDir Directories="$(PluginPackageStage)" />
+    <MakeDir Directories="$(PluginPackageStage)/public;$(MSBuildProjectDirectory)/artifacts" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(PluginPackageStage)" />
+    <Copy
+      SourceFiles="@(_PluginPublicAsset)"
+      DestinationFiles="@(_PluginPublicAsset->'$(PluginPackageStage)/public/%(RecursiveDir)%(Filename)%(Extension)')" />
+    <ZipDirectory SourceDirectory="$(PluginPackageStage)" DestinationFile="$(PluginPackagePath)" Overwrite="true" />
+    <Message Importance="high" Text="Created plugin package: $(PluginPackagePath)" />
+  </Target>
+</Project>

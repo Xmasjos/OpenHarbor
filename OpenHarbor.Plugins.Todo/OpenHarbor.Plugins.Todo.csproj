@@ -14,21 +14,6 @@
     <Content Include="public\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
-  <Target Name="PackageTodoPlugin" AfterTargets="Build">
-    <PropertyGroup>
-      <TodoPackageStage>$(MSBuildProjectDirectory)/$(IntermediateOutputPath)todo-package</TodoPackageStage>
-      <TodoPackagePath>$(MSBuildProjectDirectory)/artifacts/OpenHarbor.Todo.zip</TodoPackagePath>
-    </PropertyGroup>
-    <ItemGroup>
-      <_TodoPublicAsset Include="$(TargetDir)public/**/*" />
-    </ItemGroup>
-    <RemoveDir Directories="$(TodoPackageStage)" />
-    <MakeDir Directories="$(TodoPackageStage)/public;$(MSBuildProjectDirectory)/artifacts" />
-    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(TodoPackageStage)" />
-    <Copy
-      SourceFiles="@(_TodoPublicAsset)"
-      DestinationFiles="@(_TodoPublicAsset->'$(TodoPackageStage)/public/%(RecursiveDir)%(Filename)%(Extension)')" />
-    <ZipDirectory SourceDirectory="$(TodoPackageStage)" DestinationFile="$(TodoPackagePath)" Overwrite="true" />
-  </Target>
+  <Import Project="..\scripts\PluginPackaging.targets" />
 
 </Project>
