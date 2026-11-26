@@ -32,7 +32,9 @@ public class PluginRuntimeStateInitializer(
                     .Select(plugin =>
                     {
                         var loaded = loadedPlugins.LoadedPlugins.FirstOrDefault(item => item.Record.Id == plugin.Id);
-                        return new PluginRuntimeStatus(plugin.Id.ToString(), plugin.Name, "Loaded", null,
+                        var broken = loaded?.Entry as BrokenPlugin;
+                        return new PluginRuntimeStatus(plugin.Id.ToString(), plugin.Name,
+                            broken is null ? "Loaded" : "Failed", broken?.Diagnostic,
                             loaded?.Entry.Version ?? "unknown", loaded?.Entry.Description);
                     })
                     .ToList();

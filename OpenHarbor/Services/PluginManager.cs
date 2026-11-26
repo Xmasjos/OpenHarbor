@@ -151,6 +151,8 @@ public record LoadedPlugin(PluginRecord Record, IPluginEntry Entry, string Assem
 
 public class BrokenPlugin(string name, string diagnostic) : IPluginEntry
 {
+    public string Diagnostic => diagnostic;
+
     public string Name => name;
 
     public string Description => string.Empty;
