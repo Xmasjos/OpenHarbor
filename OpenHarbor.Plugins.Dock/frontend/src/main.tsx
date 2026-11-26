@@ -33,6 +33,10 @@ class ApplicationErrorBoundary extends Component<React.PropsWithChildren, { fail
     return { failed: true };
   }
 
+  componentDidCatch(error: Error, info: React.ErrorInfo) {
+    console.error('[Dock] Application render failed', error, info.componentStack);
+  }
+
   render() {
     if (this.state.failed) {
       return <div className="window-error"><span>Application unavailable</span><small>This app could not be loaded.</small></div>;
@@ -126,7 +130,8 @@ function Dock() {
       if (!loaded.default) throw new Error('The application has no default component export');
       setOpenApps((current) => [...current, { ...application, module: loaded.default! }]);
       setActiveId(application.id);
-    } catch {
+    } catch (error) {
+      console.error(`[Dock] Failed to load application "${application.name}"`, error);
       setOpenApps((current) => [...current, { ...application, module: () => <div className="window-error"><span>Application unavailable</span><small>This app could not be loaded.</small></div> }]);
       setActiveId(application.id);
     } finally {
