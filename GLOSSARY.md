@@ -24,7 +24,7 @@ Shared language for the personal plugin server and its dashboard.
 
 ## Todo
 
-**Todo List**: The single collection of todo items provided by the Todo plugin.
+**Todo List**: The single collection of todo items provided by the Captain's Ledger plugin.
 
 **Todo Item**: An item in the Todo List that can be edited, reordered while active, finished, reopened, or deleted.
 

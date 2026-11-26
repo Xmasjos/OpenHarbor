@@ -11,12 +11,15 @@
 .fm-location:disabled { cursor:wait; }
 .fm-drive-icon { color:#52826b; }
 .fm-nav { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px 0; }
+.fm-nav-button { display:grid; place-items:center; width:34px; height:34px; padding:0; border:0; border-radius:6px; color:#405248; background:transparent; font:inherit; font-size:20px; cursor:pointer; }
+.fm-nav-button:hover:not(:disabled) { background:#eaf1eb; }
+.fm-nav-button:disabled { cursor:wait; }
 .fm-list { margin:0; padding:0; list-style:none; }
 .fm-row { display:grid; grid-template-columns:24px minmax(100px,1fr) 65px minmax(70px,110px) minmax(130px,190px); align-items:center; gap:10px; min-height:42px; padding:5px 8px; border-bottom:1px solid #edf0ed; }
 .fm-kind { color:#52826b; }
 .fm-name { overflow:hidden; color:#263a30; text-align:left; text-overflow:ellipsis; white-space:nowrap; }
-button.fm-name { padding:0; border:0; background:none; font:inherit; cursor:pointer; }
-button.fm-name:hover { text-decoration:underline; }
+button.fm-name { min-width:0; padding:9px 10px; border:0; border-radius:6px; background:transparent; font:inherit; cursor:pointer; }
+button.fm-folder:hover { background:#eaf1eb; }
 .fm-type,.fm-meta { color:#77847e; font-size:12px; }
 .fm-meta { text-align:right; }
 .fm-error { padding:10px; color:#9e332e; background:#fff2f0; }

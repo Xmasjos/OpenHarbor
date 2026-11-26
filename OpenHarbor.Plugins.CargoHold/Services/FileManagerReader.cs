@@ -11,7 +11,8 @@ public sealed class FileManagerReader(FileManagerOptions options) : IFileManager
         .ToArray();
 
     public IReadOnlyList<FileManagerLocationResponse> GetLocations() =>
-        _locations.Select(location => new FileManagerLocationResponse(location.Id, location.Name)).ToArray();
+        _locations.OrderBy(location => location.Name, StringComparer.OrdinalIgnoreCase)
+            .Select(location => new FileManagerLocationResponse(location.Id, location.Name)).ToArray();
 
     public FileManagerListing GetListing(string locationId, string? relativePath)
     {

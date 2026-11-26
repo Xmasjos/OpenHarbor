@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from '/_host/plugin-ui.js';
-import { Button, Text } from '/_host/plugin-ui.js';
+import { Text } from '/_host/plugin-ui.js';
 
 const stylesheet = document.createElement('link');
 stylesheet.rel = 'stylesheet';
@@ -56,7 +56,7 @@ export default function CargoHoldWindow() {
         listing.entries.map((entry) => h('li', { key: entry.name, className: 'fm-row' },
           h('span', { className: 'fm-kind', 'aria-hidden': true }, entry.isDirectory ? '▰' : '▤'),
           entry.isDirectory
-            ? h('button', { className: 'fm-name', onClick: () => void openFolder(locationId, [listing.path, entry.name].filter(Boolean).join('/')) }, entry.name)
+            ? h('button', { className: 'fm-name fm-folder', onClick: () => void openFolder(locationId, [listing.path, entry.name].filter(Boolean).join('/')) }, entry.name)
             : h('span', { className: 'fm-name' }, entry.name),
           h('span', { className: 'fm-type' }, entry.isDirectory ? 'Folder' : 'File'),
           h('span', { className: 'fm-meta' }, entry.size == null ? '—' : `${entry.size} bytes`),
@@ -81,8 +81,8 @@ export default function CargoHoldWindow() {
       h('header', { className: 'fm-header' },
         h('div', null, h('p', { className: 'fm-eyebrow' }, 'FILE BROWSER'), h('h1', null, 'Cargo Hold'))),
       listing && h('nav', { className: 'fm-nav', 'aria-label': 'Folder navigation' },
-        h(Button, { disabled: busy || !listing.path, onClick: () => void openFolder(locationId, parent) }, 'Parent'),
-        h(Button, { disabled: busy || !listing.path, onClick: () => void openFolder(locationId) }, 'Starting folder'),
+        h('button', { className: 'fm-nav-button', 'aria-label': 'Starting folder', title: 'Starting folder', disabled: busy || !listing.path, onClick: () => void openFolder(locationId) }, '⌂'),
+        h('button', { className: 'fm-nav-button', 'aria-label': 'Parent folder', title: 'Parent folder', disabled: busy || !listing.path, onClick: () => void openFolder(locationId, parent) }, '←'),
         h(Text, null, [listing.locationName, ...crumbs].join(' / '))),
       error && h('p', { className: 'fm-error', role: 'alert' }, error),
       contents));
