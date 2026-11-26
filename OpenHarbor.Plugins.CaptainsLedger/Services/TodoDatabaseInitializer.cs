@@ -2,9 +2,9 @@ using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
-using OpenHarbor.Plugins.Todo.DAL;
+using OpenHarbor.Plugins.CaptainsLedger.DAL;
 
-namespace OpenHarbor.Plugins.Todo.Services;
+namespace OpenHarbor.Plugins.CaptainsLedger.Services;
 
 public class TodoDatabaseInitializer(
     IServiceScopeFactory scopeFactory,

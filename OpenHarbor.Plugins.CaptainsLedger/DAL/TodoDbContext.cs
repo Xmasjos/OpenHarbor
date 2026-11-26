@@ -1,7 +1,7 @@
 using Microsoft.EntityFrameworkCore;
-using OpenHarbor.Plugins.Todo.Models;
+using OpenHarbor.Plugins.CaptainsLedger.Models;
 
-namespace OpenHarbor.Plugins.Todo.DAL;
+namespace OpenHarbor.Plugins.CaptainsLedger.DAL;
 
 public class TodoDbContext(DbContextOptions<TodoDbContext> options) : DbContext(options)
 {

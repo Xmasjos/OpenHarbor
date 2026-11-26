@@ -21,7 +21,7 @@ type Todo = {
 
 type TodoDraft = { name: string; description: string };
 
-const apiUrl = new URL(/* @vite-ignore */ './api/todos', import.meta.url).toString();
+const apiUrl = new URL(/* @vite-ignore */ './api/captains-ledger', import.meta.url).toString();
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${apiUrl}${path}`, {
@@ -278,7 +278,7 @@ export default function TodoWindow() {
       <header className="todo-header">
         <div>
           <p className="eyebrow">ONE LIST · {activeTodos.length} ACTIVE</p>
-          <h1>Todo</h1>
+          <h1>Captain's Ledger</h1>
         </div>
         <div className="header-count" aria-label={`${finishedTodos.length} finished Todos`}>
           <Check size={14} /> <span>{finishedTodos.length}</span>

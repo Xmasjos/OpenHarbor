@@ -1,4 +1,4 @@
-namespace OpenHarbor.Plugins.Todo.Models;
+namespace OpenHarbor.Plugins.CaptainsLedger.Models;
 
 public class TodoRecord
 {

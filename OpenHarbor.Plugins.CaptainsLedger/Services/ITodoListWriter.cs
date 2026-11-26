@@ -1,6 +1,6 @@
-using OpenHarbor.Plugins.Todo.Models;
+using OpenHarbor.Plugins.CaptainsLedger.Models;
 
-namespace OpenHarbor.Plugins.Todo.Services;
+namespace OpenHarbor.Plugins.CaptainsLedger.Services;
 
 public interface ITodoListWriter
 {

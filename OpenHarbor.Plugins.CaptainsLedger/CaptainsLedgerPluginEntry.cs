@@ -5,25 +5,25 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using OpenHarbor.PluginContracts;
-using OpenHarbor.Plugins.Todo.DAL;
-using OpenHarbor.Plugins.Todo.Models;
-using OpenHarbor.Plugins.Todo.Options;
-using OpenHarbor.Plugins.Todo.Services;
+using OpenHarbor.Plugins.CaptainsLedger.DAL;
+using OpenHarbor.Plugins.CaptainsLedger.Models;
+using OpenHarbor.Plugins.CaptainsLedger.Options;
+using OpenHarbor.Plugins.CaptainsLedger.Services;
 
-namespace OpenHarbor.Plugins.Todo;
+namespace OpenHarbor.Plugins.CaptainsLedger;
 
-public class TodoPluginEntry : IPluginEntry, IPluginDataCleanup
+public class CaptainsLedgerPluginEntry : IPluginEntry, IPluginDataCleanup
 {
     private string? _databasePath;
 
-    public string Name => "Todo";
+    public string Name => "Captain's Ledger";
 
-    public string Description => "Todo list";
+    public string Description => "Shipboard task ledger";
 
     public string Version => "1.0.0";
 
     public PluginApplicationDescriptor? Application => new(
-        "Todo",
+        "Captain's Ledger",
         "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M5 12.5 9.5 17 19 7.5\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\"/></svg>",
         PluginApplicationLaunchMode.DashboardWindow);
 
@@ -44,7 +44,7 @@ public class TodoPluginEntry : IPluginEntry, IPluginDataCleanup
 
     public void MapEndpoints(IEndpointRouteBuilder endpoints)
     {
-        var api = endpoints.MapGroup("/api/todos").RequireAuthorization("Admin");
+        var api = endpoints.MapGroup("/api/captains-ledger").RequireAuthorization("Admin");
         api.MapGet("/", async (ITodoListReader reader, CancellationToken cancellationToken) =>
             Results.Ok(await reader.GetAllAsync(cancellationToken)));
         api.MapPost("/", async (CreateTodoRequest request, ITodoListWriter writer, CancellationToken cancellationToken) =>

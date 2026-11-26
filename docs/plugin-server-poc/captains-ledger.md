@@ -1,12 +1,12 @@
-# Todo Plugin Spec
+# Captain's Ledger Plugin Spec
 
 ## Purpose
 
-The Todo plugin is a single-administrator, dashboard-window application for managing one persistent list of Todos. It is a PoC feature plugin, not a dashboard provider.
+Captain's Ledger is a single-administrator, dashboard-window application for managing one persistent list of Todos. It is a PoC feature plugin, not a dashboard provider.
 
 ## Ownership And Runtime
 
-- Declare one launchable application named Todo with dashboard-window launch mode. The host owns its structural application descriptor and window shell; the plugin owns Todo behavior and data.
+- Declare one launchable application named Captain's Ledger with dashboard-window launch mode. The host owns its structural application descriptor and window shell; the plugin owns Todo behavior and data.
 - Implement the plugin as a trusted .NET plugin using the existing `IPluginEntry` contract. Register its backend dependencies during startup and map its authenticated API beneath its configured plugin route subpath.
 - Provide the in-page UI as a React module at `/window.js`. Render it in the selected dashboard's React tree, without an iframe, and import shared UI components from the host runtime at `/_host/plugin-ui.js`.
 - Use the host's abstract component contract and do not import Dock's Ant Design implementation directly. Provide accessible multiline text input, confirmation, icon, and sorting interactions using the agreed shared contract; extend that contract only if the required behavior cannot be expressed with its existing components.
@@ -54,10 +54,10 @@ The Todo plugin is a single-administrator, dashboard-window application for mana
 
 ## Acceptance Criteria
 
-- The administrator can open Todo as a dashboard window and manage one list.
+- The administrator can open Captain's Ledger as a dashboard window and manage one list.
 - Creating, editing, finishing, reopening, reordering, and deleting Todos follows the field validation and ordering rules in this spec.
 - Active and finished Todos remain visible in their respective sections, with finished items greyed out and ordered by latest completion.
 - Drag sorting works with mouse, touch, and keyboard, and affects active Todos only.
 - Deletion requires confirmation and is permanent for both active and finished Todos.
 - Todo data survives window close, page refresh, server restart, plugin disablement, and bundle replacement; plugin deletion removes it through plugin-manager cleanup.
-- The Todo window uses the shared host UI runtime and does not depend directly on Dock's visual component library.
+- The Captain's Ledger window uses the shared host UI runtime and does not depend directly on Dock's visual component library.

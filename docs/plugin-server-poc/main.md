@@ -91,5 +91,5 @@ The home page is provided by a replaceable dashboard plugin. The default dashboa
 - [Frontend Subspec](frontend.md)
 - [Backend Subspec](backend.md)
 - [Dock Plugin Spec](dock.md)
-- [Todo Plugin Spec](todo-plugin.md)
+- [Captain's Ledger Plugin Spec](captains-ledger.md)
 - [Cargo Hold MoSCoW Todo List](cargo-hold-moscow.md)

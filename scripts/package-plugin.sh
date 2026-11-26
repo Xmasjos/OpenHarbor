@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-if [[ $# -ne 1 || ! "$1" =~ ^(Dock|Todo|CargoHold)$ ]]; then
-  printf 'Usage: %s {Dock|Todo|CargoHold}\n' "$0" >&2
+if [[ $# -ne 1 || ! "$1" =~ ^(Dock|CargoHold|CaptainsLedger)$ ]]; then
+  printf 'Usage: %s {Dock|CargoHold|CaptainsLedger}\n' "$0" >&2
   exit 2
 fi
 

@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using OpenHarbor.Plugins.Todo.DAL;
-using OpenHarbor.Plugins.Todo.Models;
+using OpenHarbor.Plugins.CaptainsLedger.DAL;
+using OpenHarbor.Plugins.CaptainsLedger.Models;
 
-namespace OpenHarbor.Plugins.Todo.Services;
+namespace OpenHarbor.Plugins.CaptainsLedger.Services;
 
 public class TodoListWriter(TodoDbContext dbContext, TimeProvider timeProvider) : ITodoListWriter
 {
